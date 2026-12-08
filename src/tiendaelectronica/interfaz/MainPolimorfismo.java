@@ -19,12 +19,14 @@ public class MainPolimorfismo {
         arrayDispositivo[2] = new Computador(4,"mac",64);
         apagarArrayDis(arrayDispositivo);
         imprimirArreglo(arrayDispositivo);
+        grabarVideo(arrayDispositivo);
 
         listaDispositivo.add(new Computador(4,"mac",64));
         listaDispositivo.add(new Computador(2,"dell",16));
         listaDispositivo.add(new CamaraSeguridad(3,"patito",1028));
         prenderListaDis((ArrayList<Dispositivo>) listaDispositivo);
         imprimirLista((ArrayList<Dispositivo>)listaDispositivo);
+        ejecutarPrograma((ArrayList<Dispositivo>) listaDispositivo,"Word");
 
         System.out.println(d.mostrarInformacion());
     }
@@ -53,6 +55,28 @@ public class MainPolimorfismo {
         for(Dispositivo d: lista){
             System.out.println(d.mostrarInformacion());
             System.out.println();
+        }
+    }
+    public static void ejecutarPrograma(ArrayList<Dispositivo> lista,String programa){
+        System.out.println("Invocando a ejecutar programa");
+        for(Dispositivo p: lista){
+            if(p instanceof Computador){
+
+                System.out.println(((Computador)p).ejecutarPrograma(programa));
+                System.out.println();
+            }
+
+        }
+    }
+    public static void grabarVideo(Dispositivo[] arreglo){
+        System.out.println("Invocando a grabar video");
+        for(Dispositivo p: arreglo){
+            if(p instanceof CamaraSeguridad){
+
+                System.out.println(((CamaraSeguridad)p).grabarVideo());
+                System.out.println();
+           }
+
         }
     }
 }
