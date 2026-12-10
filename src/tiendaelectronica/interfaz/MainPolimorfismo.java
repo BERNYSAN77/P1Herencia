@@ -26,7 +26,8 @@ public class MainPolimorfismo {
         listaDispositivo.add(new CamaraSeguridad(3,"patito",1028));
         prenderListaDis((ArrayList<Dispositivo>) listaDispositivo);
         imprimirLista((ArrayList<Dispositivo>)listaDispositivo);
-        ejecutarPrograma((ArrayList<Dispositivo>) listaDispositivo,"Word");
+        ejecutarPrograma((ArrayList<Dispositivo>) listaDispositivo, "Word");
+
 
         System.out.println(d.mostrarInformacion());
     }
@@ -57,26 +58,32 @@ public class MainPolimorfismo {
             System.out.println();
         }
     }
-    public static void ejecutarPrograma(ArrayList<Dispositivo> lista,String programa){
-        System.out.println("Invocando a ejecutar programa");
-        for(Dispositivo p: lista){
-            if(p instanceof Computador){
 
-                System.out.println(((Computador)p).ejecutarPrograma(programa));
-                System.out.println();
+    public static void grabarVideo(Dispositivo[] array){
+        System.out.println("Grabando video");
+        for(Dispositivo d: array){
+            if(d instanceof CamaraSeguridad){
+                boolean resultado = ((CamaraSeguridad)d).grabarVideo();
+                if(resultado){
+                    System.out.println("La camara "+d.getMarca() + " ha grabado el video correctamente");
+                }else{
+                    System.out.println("La camara "+d.getMarca() + " no ha podido grabar el video");
+                }
             }
-
         }
     }
-    public static void grabarVideo(Dispositivo[] arreglo){
-        System.out.println("Invocando a grabar video");
-        for(Dispositivo p: arreglo){
-            if(p instanceof CamaraSeguridad){
-
-                System.out.println(((CamaraSeguridad)p).grabarVideo());
-                System.out.println();
-           }
-
+    public static void ejecutarPrograma(ArrayList<Dispositivo> lista, String programa){
+        System.out.println("Ejecución de programas");
+        for(Dispositivo d: lista){
+            if(d instanceof Computador){
+                boolean resultado = ((Computador)d).ejecutarPrograma(programa);
+                if(resultado){
+                    System.out.println("El computador "+d.getMarca() + " ha ejecutado el programa "+programa);
+                }else{
+                    System.out.println("El computador "+d.getMarca() + " no ha podido ejecutar el programa "+programa);
+                }
+            }
         }
     }
+
 }
